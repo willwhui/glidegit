@@ -14,7 +14,7 @@ GlideGit 是一個用於合併（Squash）未推送提交的 VS Code 擴充功�
 - **自動偵測未推送提交**：自動列出目前分支上所有尚未推送到遠端倉庫的提交（`@{u}..HEAD`）。
 - **視覺化選擇**：選擇多個提交進行合併。注意：選擇不連續的提交將合併從最舊到最新所選提交之間的整個範圍。
 - **自動合併訊息**：自動將所選提交的訊息合併到可編輯的預覽框中。
-- **安全的 Git 操作**：對於堆疊頂端的合併使用 `git reset --soft`，對於歷史記錄中間的合併使用 `git rebase --onto`。[了解更多工作原理](docs/how-it-works.md)。
+- **安全的 Git 操作**：對於堆疊頂端的合併使用 `git reset --soft`，對於歷史記錄中間的合併使用 `git rebase --onto`。[了解更多工作原理](docs/how-it-works.zh-TW.md)。
 - **模擬模式**：內建模擬模式，可在不影響實際倉庫的情況下測試 UI。
 
 ## 如何使用
@@ -55,7 +55,7 @@ GlideGit 是一個用於合併（Squash）未推送提交的 VS Code 擴充功�
 
 ## 貢獻者
 - willwhui
-- Google Antigravity
+- Google Antigravity ([提交歸屬標記異常說明](docs/antigravity-attribution.zh-TW.md))
 
 ---
 *✨ 由 AI 用神經元 ❤️ 合成，為您帶來流暢的 Git 體驗 ✨*

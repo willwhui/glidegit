@@ -55,7 +55,7 @@ The UI can be tested in a standard web browser without running the full extensio
 
 ## Contributors
 - willwhui
-- Google Antigravity
+- Google Antigravity ([Mismarked Commit Attribution](docs/antigravity-attribution.md))
 
 ---
 *✨ Synthesized with neural ❤️ by AI for a seamless Git experience ✨*

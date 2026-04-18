@@ -1,5 +1,7 @@
 # How GlideGit Squashing Works
 
+[English](how-it-works.md) | [日本語](how-it-works.ja.md) | [简体中文](how-it-works.zh-CN.md) | [繁體中文](how-it-works.zh-TW.md)
+
 This document provides a detailed technical explanation of how GlideGit combines your commits using standard Git operations.
 
 ## The Core Mechanism: Soft Reset & Commit
