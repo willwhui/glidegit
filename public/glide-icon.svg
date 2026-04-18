@@ -4,5 +4,5 @@
     <!-- Medium hollow circle, overlapping -->
     <circle cx="9" cy="10" r="4.5" stroke="currentColor" stroke-width="1" fill="none"/>
     <!-- Small hollow circle, offset -->
-    <circle cx="16" cy="7" r="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
+    <circle cx="16" cy="7" r="2.5" stroke="currentColor" stroke-width="1" fill="none"/>
 </svg>

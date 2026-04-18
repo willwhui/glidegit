@@ -24,23 +24,9 @@ GlideGit 是一个用于合并（Squash）未推送提交的 VS Code 扩展。�
 3. **编辑信息**：在出现的信息编辑器中调整合并后的提交信息。
 4. **合并**：点击 **“合并提交”** 执行操作。
 
-## 安装
+## 安装与刷新
 
-### 针对 Google Antigravity
-1. 将项目软链接到您的扩展目录：
-   ```bash
-   ln -s $(pwd) ~/.antigravity/extensions/glidegit
-   ```
-2. 安装依赖：
-   ```bash
-   npm install
-   ```
-3. 重新加载窗口（`Ctrl+Shift+P` -> **Developer: Reload Window**）。
-
-### 针对标准 VS Code
-1. 将此仓库克隆到 `~/.vscode/extensions/glidegit`。
-2. 运行 `npm install`。
-3. 在 VS Code 中打开项目并按 `F5` 开始调试。
+有关如何安装扩展进行测试，以及如何刷新扩展的图标或视觉元素的说明，请参阅 [安装与刷新指南](docs/install-and-refresh.zh-CN.md)。
 
 ## 本地浏览器测试
 

@@ -24,23 +24,9 @@ GlideGit is a VS Code extension for squashing unpushed commits. Inspired by the 
 3. **Edit Message**: Refine the combined commit message in the editor section that appears.
 4. **Squash**: Click **"Squash Commits"** to perform the operation.
 
-## Installation
+## Installation and Refreshing
 
-### For Google Antigravity
-1. Symlink the project to your extensions directory:
-   ```bash
-   ln -s $(pwd) ~/.antigravity/extensions/glidegit
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Reload the window (`Ctrl+Shift+P` -> **Developer: Reload Window**).
-
-### For Standard VS Code
-1. Clone this repository to `~/.vscode/extensions/glidegit`.
-2. Run `npm install`.
-3. Open the project in VS Code and press `F5` to start debugging.
+For instructions on how to install the extension for testing, and how to refresh the extension's icon or visual elements, see the [Installation and Refresh Guide](docs/install-and-refresh.md).
 
 ## Local Browser Testing
 
