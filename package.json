@@ -1,0 +1,54 @@
+{
+  "name": "glidegit",
+  "displayName": "GlideGit",
+  "description": "Git squashing extension for VS Code",
+  "version": "1.0.1",
+  "publisher": "glidegit",
+  "icon": "public/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:glidegit.squashView",
+    "onCommand:glidegit.squash"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "glidegit-explorer",
+          "title": "GlideGit",
+          "icon": "public/glide-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "glidegit-explorer": [
+        {
+          "type": "webview",
+          "id": "glidegit.squashView",
+          "name": "Squash Commits"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "glidegit.squash",
+        "title": "GlideGit: Squash Commits"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "simple-git": "^3.36.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0"
+  }
+}

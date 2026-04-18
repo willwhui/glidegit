@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlideGit - Squasher</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent body scroll, use container flex instead */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            background: var(--bg-primary);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        h1 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .commit-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        .commit-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .commit-item:last-child {
+            border-bottom: none;
+        }
+
+        .commit-item:hover {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .commit-item.selected {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        .commit-checkbox {
+            margin-top: 4px;
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .commit-info {
+            flex: 1;
+        }
+
+        .commit-hash {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .commit-message {
+            font-size: 13px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .commit-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .editor-section {
+            display: none;
+            padding: 16px;
+            padding-top: 20px; /* Space for resizer */
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            animation: slideUp 0.3s ease-out;
+            position: relative;
+            min-height: 150px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .resizer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            cursor: ns-resize;
+            background: transparent;
+            z-index: 20;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resizer::after {
+            content: '';
+            width: 32px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+
+        .resizer:hover::after, .resizer.resizing::after {
+            background: var(--accent);
+            opacity: 1;
+        }
+
+        .resizer:hover, .resizer.resizing {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .message-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .instruction-text {
+            padding: 12px 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            margin: 0;
+        }
+
+        textarea {
+            width: 100%;
+            flex: 1;
+            min-height: 80px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            padding: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        button {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-primary);
+        }
+
+        .status-msg {
+            margin-top: 16px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .status-msg.success { color: var(--success); }
+        .status-msg.error { color: var(--error); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i data-lucide="git-merge"></i> GlideGit Squasher</h1>
+            <button class="btn-ghost" onclick="fetchCommits()"><i data-lucide="refresh-cw"></i> Refresh</button>
+        </header>
+
+        <p class="instruction-text">Select unpushed commits to squash (must be contiguous):</p>
+
+        <div id="commitList" class="commit-list">
+            <!-- Commits will be loaded here -->
+            <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
+                Loading commits...
+            </div>
+        </div>
+
+        <div id="editorSection" class="editor-section">
+            <div id="resizer" class="resizer"></div>
+            <label class="message-label" for="commitMessage">Final Commit Message:</label>
+            <textarea id="commitMessage" placeholder="Enter combined commit message..."></textarea>
+            
+            <div class="actions">
+                <button class="btn-ghost" onclick="resetSelection()">Cancel</button>
+                <button id="squashBtn" class="btn-primary" onclick="squashCommits()">Squash Commits</button>
+            </div>
+        </div>
+
+        <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <script>
+        const vscode = typeof acquireVsCodeApi !== "undefined" ? acquireVsCodeApi() : { postMessage: (msg) => console.log("VSCode Message:", msg) };
+        let commits = [{"hash": "901628c729539b050761cd20d68cbd7c9ec29f99", "message": "feat: update activation events and add Antigravity IDE installation instructions", "author_name": "Antigravity", "date": "Sat Apr 18 15:36:12 2026 +0900"}, {"hash": "f54a47fa8209962e05d33a07810dda9091a7ac80", "message": "feat: update activation events and add Antigravity IDE installation instructions", "author_name": "Antigravity", "date": "Sat Apr 18 15:24:09 2026 +0900"}, {"hash": "6654d4a6f3c25fcc20bef89cb5236d4631008a2c", "message": "feat: initialize GlideGit VS Code extension with interactive commit squashing webview", "author_name": "Antigravity", "date": "Sat Apr 18 15:17:50 2026 +0900"}, {"hash": "f42dd031c89523aedeb8dc531a6700a7b4553199", "message": "feat: implement GlideGit server with REST API and MCP tool for squashing unpushed commits", "author_name": "Antigravity", "date": "Sat Apr 18 14:54:11 2026 +0900"}, {"hash": "8ddfa3a263b78b060d97565fd82ad52ee1bb1961", "message": "squashed commits: unpushed 1 & 2", "author_name": "Antigravity", "date": "Sat Apr 18 14:46:34 2026 +0900"}];
+        let selectedHashes = new Set();
+
+        function fetchCommits() {
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.textContent = 'Fetching commits...';
+            statusMsg.className = 'status-msg';
+            
+            vscode.postMessage({ command: 'fetchCommits' });
+        }
+
+        window.addEventListener('message', event => {
+            const message = event.data;
+            switch (message.command) {
+                case 'commitsLoaded':
+                    commits = message.data;
+                    renderCommits();
+                    document.getElementById('statusMsg').textContent = '';
+                    break;
+                case 'squashSuccess':
+                    document.getElementById('statusMsg').textContent = 'Successfully squashed!';
+                    document.getElementById('statusMsg').className = 'status-msg success';
+                    selectedHashes.clear();
+                    renderCommits();
+                    break;
+                case 'error':
+                    const list = document.getElementById('commitList');
+                    list.innerHTML = `
+                        <div style="padding: 40px; text-align: center; color: var(--error);">
+                            ${message.message}
+                        </div>
+                    `;
+                    document.getElementById('statusMsg').textContent = '';
+                    break;
+            }
+        });
+
+        function renderCommits() {
+            const list = document.getElementById('commitList');
+            if (commits.length === 0) {
+                list.innerHTML = `
+                    <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
+                        No unpushed commits found.
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = commits.map(c => `
+                <div class="commit-item ${selectedHashes.has(c.hash) ? 'selected' : ''}" onclick="toggleCommit('${c.hash}')">
+                    <input type="checkbox" class="commit-checkbox" ${selectedHashes.has(c.hash) ? 'checked' : ''} onclick="event.stopPropagation(); toggleCommit('${c.hash}')">
+                    <div class="commit-info">
+                        <div class="commit-hash">${c.hash.substring(0, 7)}</div>
+                        <div class="commit-message">${c.message}</div>
+                        <div class="commit-meta">${c.author_name} • ${c.date}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateEditor();
+            lucide.createIcons();
+        }
+
+        function toggleCommit(hash) {
+            if (selectedHashes.has(hash)) {
+                selectedHashes.delete(hash);
+            } else {
+                selectedHashes.add(hash);
+            }
+            renderCommits();
+        }
+
+        function updateEditor() {
+            const editor = document.getElementById('editorSection');
+            const textarea = document.getElementById('commitMessage');
+            
+            if (selectedHashes.size >= 2) {
+                editor.style.display = 'flex';
+                
+                // Restore height
+                const savedHeight = localStorage.getItem('editorHeight');
+                if (savedHeight) {
+                    editor.style.height = savedHeight + 'px';
+                }
+
+                if (!textarea.value || selectedHashes.size > 0) {
+                    const selectedCommits = commits.filter(c => selectedHashes.has(c.hash));
+                    textarea.value = selectedCommits.map(c => c.message).join('\n\n');
+                }
+            } else {
+                editor.style.display = 'none';
+            }
+        }
+
+        // Resize Logic
+        const resizer = document.getElementById('resizer');
+        const editor = document.getElementById('editorSection');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            resizer.classList.add('resizing');
+            document.body.style.cursor = 'ns-resize';
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            
+            const containerHeight = document.querySelector('.container').offsetHeight;
+            const newHeight = containerHeight - e.clientY;
+            
+            if (newHeight > 150 && newHeight < containerHeight * 0.8) {
+                editor.style.height = newHeight + 'px';
+                localStorage.setItem('editorHeight', newHeight);
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isResizing) {
+                isResizing = false;
+                resizer.classList.remove('resizing');
+                document.body.style.cursor = 'default';
+            }
+        });
+
+        function resetSelection() {
+            selectedHashes.clear();
+            document.getElementById('commitMessage').value = '';
+            renderCommits();
+        }
+
+        function squashCommits() {
+            const squashBtn = document.getElementById('squashBtn');
+            const statusMsg = document.getElementById('statusMsg');
+            const message = document.getElementById('commitMessage').value;
+            
+            squashBtn.disabled = true;
+            statusMsg.textContent = 'Squashing...';
+            statusMsg.className = 'status-msg';
+
+            vscode.postMessage({
+                command: 'squash',
+                data: {
+                    commitHashes: Array.from(selectedHashes),
+                    message
+                }
+            });
+            
+            // Re-enable after a timeout or message, here we rely on the extension to message back
+            setTimeout(() => { squashBtn.disabled = false; }, 2000);
+        }
+
+        // Initialize
+        renderCommits();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
