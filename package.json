@@ -3,7 +3,15 @@
   "displayName": "GlideGit",
   "description": "Git squashing extension for VS Code",
   "version": "1.0.1",
-  "publisher": "glidegit",
+  "publisher": "willwhui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/willwhui/glidegit"
+  },
+  "bugs": {
+    "url": "https://github.com/willwhui/glidegit/issues"
+  },
+  "homepage": "https://github.com/willwhui/glidegit#readme",
   "icon": "public/icon.png",
   "engines": {
     "vscode": "^1.75.0"

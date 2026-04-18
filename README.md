@@ -48,6 +48,10 @@ The UI can be tested in a standard web browser without running the full extensio
 1. Open `public/local-browser-test.html` in your browser.
 2. Click the **Mock Data** button to populate the list and test the interface.
 
+## Publishing
+
+For instructions on how to publish this extension to the Visual Studio Marketplace and Open VSX Registry, see the [Publishing Guide](docs/publishing.md).
+
 ## Technology Stack
 - **Core**: Node.js, VS Code API
 - **Frontend**: HTML5, CSS3, Lucide Icons

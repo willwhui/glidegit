@@ -48,7 +48,11 @@ GlideGitは、プッシュ前のコミットを統合（スクワッシュ）す
 1. ブラウザで `public/local-browser-test.html` を開きます。
 2. **モックデータ** ボタンをクリックしてリストを表示し、インターフェースをテストします。
 
-## テクノロジースタック
+## 公開方法
+
+この拡張機能をVisual Studio MarketplaceおよびOpen VSX Registryに公開する手順については、[公開ガイド](docs/publishing.ja.md)を参照してください。
+
+## 技術スタック
 - **コア**: Node.js, VS Code API
 - **フロントエンド**: HTML5, CSS3, Lucide Icons
 - **Gitロジック**: `simple-git`

@@ -48,6 +48,10 @@ GlideGit 是一个用于合并（Squash）未推送提交的 VS Code 扩展。�
 1. 在浏览器中打开 `public/local-browser-test.html`。
 2. 点击 **模拟数据** 按钮填充列表并测试界面。
 
+## 发布
+
+有关如何将此扩展发布到 Visual Studio Marketplace 和 Open VSX Registry 的说明，请参阅 [发布指南](docs/publishing.zh-CN.md)。
+
 ## 技术栈
 - **核心**：Node.js, VS Code API
 - **前端**：HTML5, CSS3, Lucide Icons
