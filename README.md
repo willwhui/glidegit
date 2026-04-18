@@ -1,5 +1,7 @@
 # <img src="public/icon.png" width="48" height="48" align="center" /> GlideGit
 
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
 GlideGit is a VS Code extension for squashing unpushed commits. Inspired by the IntelliJ squashing workflow, it provides a dedicated interface to combine multiple commits into one before pushing to a remote.
 
 <p align="center">
