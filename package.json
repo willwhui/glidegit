@@ -21,7 +21,7 @@
       "activitybar": [
         {
           "id": "glidegit-explorer",
-          "title": "GlideGit",
+          "title": "%glidegit.viewContainer.title%",
           "icon": "public/glide-icon.svg"
         }
       ]
@@ -31,14 +31,14 @@
         {
           "type": "webview",
           "id": "glidegit.squashView",
-          "name": "Squash Commits"
+          "name": "%glidegit.view.name%"
         }
       ]
     },
     "commands": [
       {
         "command": "glidegit.squash",
-        "title": "GlideGit: Squash Commits"
+        "title": "%glidegit.command.title%"
       }
     ]
   },

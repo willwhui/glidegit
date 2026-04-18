@@ -278,29 +278,29 @@
 <body>
     <div class="container">
         <header>
-            <h1><i data-lucide="git-merge"></i> GlideGit Squasher</h1>
+            <h1 id="headerTitle"><i data-lucide="git-merge"></i> GlideGit Squasher</h1>
             <div style="display: flex; gap: 8px;">
-                <button class="btn-ghost" onclick="loadMockCommits()"><i data-lucide="beaker"></i> Mock Data</button>
-                <button class="btn-ghost" onclick="fetchCommits()"><i data-lucide="refresh-cw"></i> Refresh</button>
+                <button class="btn-ghost" onclick="loadMockCommits()" id="mockDataBtn"><i data-lucide="beaker"></i> Mock Data</button>
+                <button class="btn-ghost" onclick="fetchCommits()" id="refreshBtn"><i data-lucide="refresh-cw"></i> Refresh</button>
             </div>
         </header>
 
-        <p class="instruction-text">Select unpushed commits to squash (must be contiguous):</p>
+        <p class="instruction-text" id="instructionText">Select unpushed commits to squash (must be contiguous):</p>
 
         <div id="commitList" class="commit-list">
             <!-- Commits will be loaded here -->
-            <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
+            <div style="padding: 40px; text-align: center; color: var(--text-secondary);" id="loadingText">
                 Loading commits...
             </div>
         </div>
 
         <div id="editorSection" class="editor-section">
             <div id="resizer" class="resizer"></div>
-            <label class="message-label" for="commitMessage">Final Commit Message:</label>
+            <label class="message-label" for="commitMessage" id="finalMsgLabel">Final Commit Message:</label>
             <textarea id="commitMessage" placeholder="Enter combined commit message..."></textarea>
             
             <div class="actions">
-                <button class="btn-ghost" onclick="resetSelection()">Cancel</button>
+                <button class="btn-ghost" onclick="resetSelection()" id="cancelBtn">Cancel</button>
                 <button id="squashBtn" class="btn-primary" onclick="squashCommits()">Squash Commits</button>
             </div>
         </div>
@@ -309,6 +309,42 @@
     </div>
 
     <script>
+        // [[I18N_BUNDLE]]
+        
+        // Fallback for local browser testing if bundle not injected
+        if (typeof i18nBundle === 'undefined') {
+            window.i18nBundle = {
+                'webview.header': 'GlideGit Squasher',
+                'webview.mockData': 'Mock Data',
+                'webview.refresh': 'Refresh',
+                'webview.instruction': 'Select unpushed commits to squash (must be contiguous):',
+                'webview.loading': 'Loading commits...',
+                'webview.noCommits': 'No unpushed commits found.',
+                'webview.finalMessage': 'Final Commit Message:',
+                'webview.placeholder': 'Enter combined commit message...',
+                'webview.cancel': 'Cancel',
+                'webview.squashBtn': 'Squash Commits',
+                'webview.fetching': 'Fetching commits...',
+                'webview.loadingMock': 'Loading mock data...',
+                'webview.mockLoaded': 'Mock data loaded',
+                'webview.squashedSuccess': 'Successfully squashed!',
+                'webview.squashing': 'Squashing...'
+            };
+        }
+
+        function applyTranslations() {
+            document.getElementById('headerTitle').innerHTML = `<i data-lucide="git-merge"></i> ${i18nBundle['webview.header']}`;
+            document.getElementById('mockDataBtn').innerHTML = `<i data-lucide="beaker"></i> ${i18nBundle['webview.mockData']}`;
+            document.getElementById('refreshBtn').innerHTML = `<i data-lucide="refresh-cw"></i> ${i18nBundle['webview.refresh']}`;
+            document.getElementById('instructionText').textContent = i18nBundle['webview.instruction'];
+            document.getElementById('loadingText').textContent = i18nBundle['webview.loading'];
+            document.getElementById('finalMsgLabel').textContent = i18nBundle['webview.finalMessage'];
+            document.getElementById('commitMessage').placeholder = i18nBundle['webview.placeholder'];
+            document.getElementById('cancelBtn').textContent = i18nBundle['webview.cancel'];
+            document.getElementById('squashBtn').textContent = i18nBundle['webview.squashBtn'];
+            lucide.createIcons();
+        }
+
         let vscode;
         let isMockEnv = false;
         try {
@@ -359,7 +395,7 @@
             }
 
             const statusMsg = document.getElementById('statusMsg');
-            statusMsg.textContent = 'Fetching commits...';
+            statusMsg.textContent = i18nBundle['webview.fetching'];
             statusMsg.className = 'status-msg';
             
             vscode.postMessage({ command: 'fetchCommits', mock: isUsingMockData });
@@ -368,7 +404,7 @@
         function loadMockCommits() {
             isUsingMockData = true;
             if (!isMockEnv) {
-                document.getElementById('statusMsg').textContent = 'Loading mock data...';
+                document.getElementById('statusMsg').textContent = i18nBundle['webview.loadingMock'];
                 document.getElementById('statusMsg').className = 'status-msg';
                 vscode.postMessage({ command: 'fetchCommits', mock: true });
                 return;
@@ -403,7 +439,7 @@
             
             commits = mockCommits;
             renderCommits();
-            document.getElementById('statusMsg').textContent = 'Mock data loaded';
+            document.getElementById('statusMsg').textContent = i18nBundle['webview.mockLoaded'];
             document.getElementById('statusMsg').className = 'status-msg success';
         }
 
@@ -416,7 +452,7 @@
                     document.getElementById('statusMsg').textContent = '';
                     break;
                 case 'squashSuccess':
-                    document.getElementById('statusMsg').textContent = 'Successfully squashed!';
+                    document.getElementById('statusMsg').textContent = i18nBundle['webview.squashedSuccess'];
                     document.getElementById('statusMsg').className = 'status-msg success';
                     selectedHashes.clear();
                     fetchCommits();
@@ -438,7 +474,7 @@
             if (commits.length === 0) {
                 list.innerHTML = `
                     <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
-                        No unpushed commits found.
+                        ${i18nBundle['webview.noCommits']}
                     </div>
                 `;
                 return;
@@ -540,7 +576,7 @@
             const message = document.getElementById('commitMessage').value;
             
             squashBtn.disabled = true;
-            statusMsg.textContent = 'Squashing...';
+            statusMsg.textContent = i18nBundle['webview.squashing'];
             statusMsg.className = 'status-msg';
 
             vscode.postMessage({
@@ -556,6 +592,7 @@
         }
 
         // Initialize
+        applyTranslations();
         fetchCommits();
         lucide.createIcons();
     </script>

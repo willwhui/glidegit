@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
 const simpleGit = require('simple-git');
+const i18n = require('./i18n');
 
 /**
  * @param {vscode.ExtensionContext} context
@@ -47,13 +48,18 @@ class GlideGitViewProvider {
         // Load HTML
         const htmlPath = path.join(this._extensionUri.fsPath, 'public', 'local-browser-test.html');
         let html = fs.readFileSync(htmlPath, 'utf8');
+        
+        // Inject translation bundle
+        const bundle = i18n.getBundle();
+        html = html.replace('// [[I18N_BUNDLE]]', `const i18nBundle = ${JSON.stringify(bundle)};`);
+        
         webviewView.webview.html = html;
 
         // Handle messages
         webviewView.webview.onDidReceiveMessage(
             async message => {
                 if (!git) {
-                    vscode.window.showErrorMessage('Please open a folder to use GlideGit.');
+                    vscode.window.showErrorMessage(i18n.t('error.openFolder'));
                     return;
                 }
 
@@ -75,13 +81,13 @@ class GlideGitViewProvider {
                         try {
                             const { commitHashes, message: squashMessage } = message.data;
                             if (!commitHashes || commitHashes.length < 2) {
-                                throw new Error('At least two commits are required for squashing.');
+                                throw new Error(i18n.t('error.atLeastTwo'));
                             }
 
                             if (commitHashes[0] && commitHashes[0].startsWith('mock_hash')) {
                                 if (!global.mockCommitsState) global.mockCommitsState = getMockCommits();
                                 const selectedIndices = commitHashes.map(hash => global.mockCommitsState.findIndex(c => c.hash === hash)).filter(i => i !== -1);
-                                if (selectedIndices.length < 2) throw new Error('Mock commits not found.');
+                                if (selectedIndices.length < 2) throw new Error(i18n.t('error.mockNotFound'));
                                 const minIdx = Math.min(...selectedIndices);
                                 const maxIdx = Math.max(...selectedIndices);
                                 
@@ -95,7 +101,7 @@ class GlideGitViewProvider {
                                 };
                                 
                                 global.mockCommitsState.splice(minIdx, maxIdx - minIdx + 1, newCommit);
-                                vscode.window.showInformationMessage('Mock commits squashed successfully.');
+                                vscode.window.showInformationMessage(i18n.t('success.mockSquashed'));
                                 webviewView.webview.postMessage({ command: 'squashSuccess' });
                                 return;
                             }
@@ -104,7 +110,7 @@ class GlideGitViewProvider {
                             const selectedCommits = log.all.filter(c => commitHashes.includes(c.hash));
                             
                             if (selectedCommits.length !== commitHashes.length) {
-                                throw new Error('Some selected commits were not found in the unpushed log.');
+                                throw new Error(i18n.t('error.commitsNotFound'));
                             }
                             
                             const newest = selectedCommits[0];
@@ -123,7 +129,7 @@ class GlideGitViewProvider {
                                 await git.rebase(['--onto', squashedHash, newest.hash, currentBranch]);
                             }
 
-                            vscode.window.showInformationMessage('Commits squashed successfully.');
+                            vscode.window.showInformationMessage(i18n.t('success.squashed'));
                             webviewView.webview.postMessage({ command: 'squashSuccess' });
                         } catch (error) {
                             webviewView.webview.postMessage({ command: 'error', message: 'Failed to squash: ' + error.message });
