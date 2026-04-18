@@ -45,7 +45,7 @@ class GlideGitViewProvider {
         const git = workspaceRoot ? simpleGit(workspaceRoot) : null;
 
         // Load HTML
-        const htmlPath = path.join(this._extensionUri.fsPath, 'public', 'index.html');
+        const htmlPath = path.join(this._extensionUri.fsPath, 'public', 'local-browser-test.html');
         let html = fs.readFileSync(htmlPath, 'utf8');
         webviewView.webview.html = html;
 

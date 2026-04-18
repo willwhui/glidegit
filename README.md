@@ -43,13 +43,13 @@ To enable this extension in the Google Antigravity Coding IDE:
 Because the UI is built with standard web technologies, you can test the frontend locally without running the full VS Code extension host. The application automatically falls back to a mocked `vscode` API when it detects it's running in a standard browser.
 
 **Option 1: Direct File Open**
-Simply open the `public/index.html` file directly in your web browser (e.g., Chrome or Firefox).
+Simply open the `public/local-browser-test.html` file directly in your web browser (e.g., Chrome or Firefox).
 
 **Option 2: Local HTTP Server**
 If you prefer running it over a local server:
 1. Open a terminal in the project root directory.
 2. Run `python3 -m http.server 8000` (or your preferred local development server).
-3. Navigate to `http://localhost:8000/public/index.html` in your browser.
+3. Navigate to `http://localhost:8000/public/local-browser-test.html` in your browser.
 
 Once the UI is open, click the **Mock Data** button at the top right to populate the commit list with realistic mock data and test the interface interactions.
 
@@ -57,6 +57,11 @@ Once the UI is open, click the **Mock Data** button at the top right to populate
 - **Core**: JavaScript, VS Code Extension API
 - **UI**: HTML5, Vanilla CSS, Lucide Icons
 - **Git Logic**: `simple-git`
+
+## Contributors
+
+- willwhui
+- Google Antigravity
 
 ---
 *Built with ❤️ for a smoother git experience.*
