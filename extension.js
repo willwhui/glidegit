@@ -88,7 +88,7 @@ class GlideGitViewProvider {
                                 const newest = global.mockCommitsState[minIdx];
                                 
                                 const newCommit = {
-                                    hash: 'mock_hash_' + Math.random().toString(36).substr(2, 8),
+                                    hash: Array.from({length: 40}, () => Math.floor(Math.random() * 16).toString(16)).join(''),
                                     message: squashMessage,
                                     author_name: newest.author_name,
                                     date: newest.date
@@ -144,25 +144,25 @@ function deactivate() {}
 function getMockCommits() {
     return [
         {
-            hash: 'mock_hash_9z8y7x6w',
+            hash: '9e8d7c6b5a49382710009e8d7c6b5a4938271000',
             message: 'feat: implement advanced search filters\n\n- Added multi-select for categories\n- Improved performance of search query\n- Integrated with new API endpoint',
             author_name: 'Alex Rivera',
             date: '2024-04-18 09:25'
         },
         {
-            hash: 'mock_hash_a1b2c3d4',
+            hash: 'a1b2c3d4e5f607a8b9c0a1b2c3d4e5f607a8b9c0',
             message: 'feat: implement advanced search filters\n\n- Added multi-select for categories\n- Improved performance of search query\n- Integrated with new API endpoint',
             author_name: 'Alex Rivera',
             date: '2024-04-18 09:15'
         },
         {
-            hash: 'mock_hash_b2c3d4e5',
+            hash: 'b2c3d4e5f6a7b8c9d0e1b2c3d4e5f6a7b8c9d0e1',
             message: 'fix: resolve race condition in notification handler',
             author_name: 'Sam Chen',
             date: '2024-04-18 11:30'
         },
         {
-            hash: 'mock_hash_c3d4e5f6',
+            hash: 'c3d4e5f6a7b8c9d0e1f2c3d4e5f6a7b8c9d0e1f2',
             message: 'refactor: modernize data fetching hook with React Query',
             author_name: 'Alex Rivera',
             date: '2024-04-18 14:45'

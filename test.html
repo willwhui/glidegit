@@ -98,12 +98,7 @@
             flex: 1;
         }
 
-        .commit-hash {
-            font-family: monospace;
-            font-size: 12px;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
+
 
         .commit-message {
             font-size: 13px;
@@ -362,9 +357,8 @@
                 <div class="commit-item ${selectedHashes.has(c.hash) ? 'selected' : ''}" onclick="toggleCommit('${c.hash}')">
                     <input type="checkbox" class="commit-checkbox" ${selectedHashes.has(c.hash) ? 'checked' : ''} onclick="event.stopPropagation(); toggleCommit('${c.hash}')">
                     <div class="commit-info">
-                        <div class="commit-hash">${c.hash.substring(0, 7)}</div>
                         <div class="commit-message">${c.message}</div>
-                        <div class="commit-meta">${c.author_name} • ${c.date}</div>
+                        <div class="commit-meta">${c.author_name} • ${c.date} • ${c.hash.substring(0, 7)}</div>
                     </div>
                 </div>
             `).join('');

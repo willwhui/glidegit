@@ -98,12 +98,7 @@
             flex: 1;
         }
 
-        .commit-hash {
-            font-family: monospace;
-            font-size: 12px;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
+
 
         .commit-message {
             font-size: 13px;
@@ -333,7 +328,7 @@
                                     const maxIdx = Math.max(...selectedIndices);
                                     const newest = commits[minIdx];
                                     const newCommit = {
-                                        hash: 'mock_hash_' + Math.random().toString(36).substr(2, 8),
+                                        hash: Array.from({length: 40}, () => Math.floor(Math.random() * 16).toString(16)).join(''),
                                         message: squashMessage,
                                         author_name: newest.author_name,
                                         date: newest.date
@@ -381,25 +376,25 @@
 
             const mockCommits = [
                 {
-                    hash: 'mock_hash_9z8y7x6w5v4u3t2s1r0q',
+                    hash: '9e8d7c6b5a49382710009e8d7c6b5a4938271000',
                     message: 'feat: implement advanced search filters\n\n- Added multi-select for categories\n- Improved performance of search query\n- Integrated with new API endpoint',
                     author_name: 'Alex Rivera',
                     date: '2024-04-18 09:25'
                 },
                 {
-                    hash: 'mock_hash_a1b2c3d4e5f6g7h8i9j0',
+                    hash: 'a1b2c3d4e5f607a8b9c0a1b2c3d4e5f607a8b9c0',
                     message: 'feat: implement advanced search filters\n\n- Added multi-select for categories\n- Improved performance of search query\n- Integrated with new API endpoint',
                     author_name: 'Alex Rivera',
                     date: '2024-04-18 09:15'
                 },
                 {
-                    hash: 'mock_hash_b2c3d4e5f6g7h8i9j0a1',
+                    hash: 'b2c3d4e5f6a7b8c9d0e1b2c3d4e5f6a7b8c9d0e1',
                     message: 'fix: resolve race condition in notification handler',
                     author_name: 'Sam Chen',
                     date: '2024-04-18 11:30'
                 },
                 {
-                    hash: 'c3d4e5f6g7h8i9j0a1b2',
+                    hash: 'c3d4e5f6a7b8c9d0e1f2c3d4e5f6a7b8c9d0e1f2',
                     message: 'refactor: modernize data fetching hook with React Query',
                     author_name: 'Alex Rivera',
                     date: '2024-04-18 14:45'
@@ -453,9 +448,8 @@
                 <div class="commit-item ${selectedHashes.has(c.hash) ? 'selected' : ''}" onclick="toggleCommit('${c.hash}')">
                     <input type="checkbox" class="commit-checkbox" ${selectedHashes.has(c.hash) ? 'checked' : ''} onclick="event.stopPropagation(); toggleCommit('${c.hash}')">
                     <div class="commit-info">
-                        <div class="commit-hash">${c.hash.substring(0, 7)}</div>
                         <div class="commit-message">${c.message}</div>
-                        <div class="commit-meta">${c.author_name} • ${c.date}</div>
+                        <div class="commit-meta">${c.author_name} • ${c.date} • ${c.hash.substring(0, 7)}</div>
                     </div>
                 </div>
             `).join('');
